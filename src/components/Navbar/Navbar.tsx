@@ -25,9 +25,31 @@ const MoonIcon = () => (
   </svg>
 );
 
+const ResumeIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+    <line x1="16" y1="13" x2="8" y2="13" />
+    <line x1="16" y1="17" x2="8" y2="17" />
+    <line x1="10" y1="9" x2="8" y2="9" />
+  </svg>
+);
+
+const floatingButtonClassName = `
+  flex h-11 w-11 items-center justify-center
+  rounded-full
+  border-2 border-[var(--color-border)]
+  bg-[var(--color-surface)] text-[var(--color-text)]
+  shadow-[0_4px_12px_var(--color-shadow)]
+  transition-all duration-300
+  hover:scale-110 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] hover:shadow-[0_6px_16px_var(--color-shadow)]
+  sm:h-12 sm:w-12
+`;
+
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const resumeUrl = content.terminal.interactive.resume.url;
 
   const handleScroll = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
@@ -36,24 +58,31 @@ const Navbar = () => {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+      <div
         className="
           fixed bottom-4 right-4 z-[9999]
-          flex h-11 w-11 items-center justify-center
-          rounded-full
-          border-2 border-[var(--color-border)]
-          bg-[var(--color-surface)] text-[var(--color-text)]
-          shadow-[0_4px_12px_var(--color-shadow)]
-          transition-all duration-300
-          hover:scale-110 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] hover:shadow-[0_6px_16px_var(--color-shadow)]
-          sm:bottom-5 sm:right-5 sm:h-12 sm:w-12
+          flex flex-col items-center gap-3
+          sm:bottom-5 sm:right-5
         "
       >
-        {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-      </button>
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open resume"
+          className={floatingButtonClassName}
+        >
+          <ResumeIcon />
+        </a>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          className={floatingButtonClassName}
+        >
+          {theme === 'light' ? <MoonIcon /> : <SunIcon />}
+        </button>
+      </div>
 
       <div
         className="
